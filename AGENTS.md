@@ -50,6 +50,15 @@ To add a source: a case in `Kind`, which the compiler then follows through its s
 - `Crowsnest.pages` in `Apps.swift` repeats the names in `Sources/Hub.swift` of Crowsnest.
 - No GitHub Actions, CI, or builds on push.
 
+## Linux
+`linux/` is a separate program in Rust for Sway, only for switching windows. `linux/README.md` says what it does.
+- `linux/scripts/build.sh --no-install` builds and runs the checks. `cargo test <name>` runs one.
+- `rows.rs` has the same rules for rows and letters as `WindowStack.swift` and `Switcher.swift`, with the same checks: change both. `sway.rs` reads Sway's tree and makes its commands, `icons.rs` the pictures,
+  and `main.rs` handles one event after the other, in one place.
+- It draws nothing itself: Waybar and fuzzel do. No interface toolkit, and no new crate without asking the owner.
+- Try it in a Sway of its own (`WLR_BACKENDS=headless`, with another `XDG_RUNTIME_DIR`), never in the session in use: it moves windows.
+- The keys are in `sway.conf`. Escape must always leave the mode `launcher`, also when Launcher isn't running.
+
 ## Changes
-- The version is `CFBundleShortVersionString` in `scripts/build.sh`. Raise it for anything a user would notice.
+- The version is `CFBundleShortVersionString` in `scripts/build.sh`, and for Linux `version` in `linux/Cargo.toml`. They are independent. Raise it for anything a user would notice.
 - Update `README.md` when behavior changes.

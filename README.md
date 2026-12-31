@@ -11,6 +11,8 @@ Needs macOS 14 or later and only the Command Line Tools. `scripts/uninstall.sh` 
 Without a signing certificate, macOS forgets Launcher's permissions with each new build. `scripts/make-certificate.sh`, run once before
 building, makes one in your login keychain that is only for signing code on this Mac.
 
+On Linux with Sway, the window switching is there too, as a program of its own: see [`linux/`](linux/README.md). The rest of this page is about the Mac.
+
 | Tab | Finds |
 |---|---|
 | Apps | Installed apps |
