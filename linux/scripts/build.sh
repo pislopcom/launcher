@@ -13,7 +13,7 @@ OUT="${CARGO_TARGET_DIR:-target}/release/pislop-launcher"
 SHARE="${XDG_DATA_HOME:-$HOME/.local/share}/pislop-launcher"
 UNITS="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 install -Dm755 "$OUT" "$HOME/.local/bin/pislop-launcher"
-install -Dm644 -t "$SHARE" sway.conf waybar.css
+install -Dm644 -t "$SHARE" sway.conf
 install -Dm644 -t "$UNITS" pislop-launcher.service
 systemctl --user daemon-reload
 if systemctl --user cat sway-session.target >/dev/null 2>&1; then

@@ -3,7 +3,7 @@ name = "pislop-launcher"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-description = "Window icons and a window switcher for Sway"
+description = "A list of the open windows for Sway"
 publish = false
 
 [dependencies]

@@ -1,5 +1,5 @@
 [Unit]
-Description=Launcher: window icons and keys for Sway
+Description=Launcher: the list of windows for Sway
 PartOf=graphical-session.target
 After=graphical-session.target
 

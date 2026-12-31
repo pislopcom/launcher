@@ -51,12 +51,13 @@ To add a source: a case in `Kind`, which the compiler then follows through its s
 - No GitHub Actions, CI, or builds on push.
 
 ## Linux
-`linux/` is a separate program in Rust for Sway, only for switching windows. `linux/README.md` says what it does.
+`linux/` is a separate program in Rust for Sway: only the list of windows. `linux/README.md` says what it does.
 - `linux/scripts/build.sh --no-install` builds and runs the checks. `cargo test <name>` runs one.
-- `rows.rs` has the same rules for rows and letters as `WindowStack.swift` and `Switcher.swift`, with the same checks: change both. `sway.rs` reads Sway's tree and makes its commands, `icons.rs` the pictures,
+- `windows.rs` has the same rules for the order and the letters as `WindowStack.swift` and `Switcher.swift`, with the same checks: change both. `sway.rs` reads Sway's tree, `apps.rs` the names of apps,
   and `main.rs` handles one event after the other, in one place.
-- It draws nothing itself: Waybar and fuzzel do. No interface toolkit, and no new crate without asking the owner.
-- Try it in a Sway of its own (`WLR_BACKENDS=headless`, with another `XDG_RUNTIME_DIR`), never in the session in use: it moves windows.
+- It must stay fast: nothing but noting the window in use happens until its key is pressed. It never moves windows or changes workspaces, and shows no icons in the bar: the owner tried that and found it slow.
+- It draws nothing itself: fuzzel does. No interface toolkit, and no new crate without asking the owner.
+- Try it in a Sway of its own (`WLR_BACKENDS=headless`, with another `XDG_RUNTIME_DIR`), not in the session in use.
 - The keys are in `sway.conf`. Escape must always leave the mode `launcher`, also when Launcher isn't running.
 
 ## Changes
