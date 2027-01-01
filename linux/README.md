@@ -1,3 +1,6 @@
+<img src="../docs/slop-seal.png" width="130" align="right" alt="PiSlop seal: 100% certified slop, open source">
+<img src="../docs/icon.png" width="128" alt="Launcher icon">
+
 # Launcher for Linux
 
 The window list of [Launcher](../README.md), for [Sway](https://swaywm.org). It doesn't work in GNOME or KDE.
@@ -25,3 +28,5 @@ Windows in the scratchpad come last.
 - Sway tells Launcher which window gets the focus, and when `$mod` S was pressed; it sees no other keys. Between those it does nothing.
 - Titles of windows are only given to fuzzel, never stored, and nothing is sent anywhere.
 - The only crate it uses directly is `serde_json`.
+
+<p align="center"><a href="https://github.com/pislopcom"><img src="../docs/pislop-banner.gif" width="468" height="60" alt="Welcome to PiSlop: free Mac apps, 100% open source, 100% slop"></a></p>
